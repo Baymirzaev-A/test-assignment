@@ -201,6 +201,76 @@ docker exec clab-dc-fabric-leaf-1 ip -br link
 docker exec clab-dc-fabric-leaf-1 vtysh -c "show bgp l2vpn evpn route type 5"
 ```
 
+**Получили ли сервера IP**
+```bash
+for s in \
+    srv-mh-01 \
+    srv-mh-02 \
+    srv-mlag-01 \
+    srv-mlag-02 \
+    srv-mlag-03 \
+    srv-mlag-04
+do
+    echo "========== $s =========="
+    docker exec clab-dc-fabric-$s ip -br addr
+done
+```
+**Проверяем пинг с srv-mlag-01 на srv-mlag-03 и со второго на четвертый**
+
+```bash
+docker exec clab-dc-fabric-srv-mlag-01 \
+    ping -c 5 172.16.10.13
+
+docker exec clab-dc-fabric-srv-mlag-02 \
+    ping -c 5 172.16.20.13
+```
+Должно работать
+
+**Теперь изоляция**
+```bash
+docker exec clab-dc-fabric-srv-mlag-01 \
+    ping -c 5 172.16.10.22
+
+docker exec clab-dc-fabric-srv-mlag-02 \
+    ping -c 5 172.16.20.11
+```
+Пинг не работает
+
+## Последняя проверка - graceful shut
+**Leaf 1 выводится из эксплуатации, а leaf 2 остается**
+Запускаем пинг с srv-mh-01 в сторону эникаст шлюза
+**ОБЯЗАТЕЛЬНО С СЕРВЕРА НА MH, ПОТОМУ ЧТО MLAG РЕАЛИЗОВАН НЕ ДО КОНЦА**
+
+```bash
+docker exec -it clab-dc-fabric-srv-mh-01 \
+    ping -i 0.1 172.16.10.01
+```
+Проверяем начальное состояние, видно удаленную сторону
+```bash
+ docker exec clab-dc-fabric-leaf-1 vtysh -c "show evpn es"
+```
+
+Теперь шатдауним
+```bash
+docker exec clab-dc-fabric-leaf-1 \
+    vtysh -c "configure terminal" \
+    -c "router bgp 64999" \
+    -c "bgp graceful-shutdown" \
+    -c "end"
+```
+Смотрим есть ли обрыв трафика и опять
+```bash
+ docker exec clab-dc-fabric-leaf-1 vtysh -c "show evpn es"
+``` 
+Теперь удаленная сторона прочерк вместо up
+
+и останавляиваем контейнер
+```bash
+docker stop clab-dc-fabric-leaf-1
+```
+
+Пинг не прерывается.
+
 ## Остановка и удаление лабы.
 
 ```bash

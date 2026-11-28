@@ -1,0 +1,189 @@
+<mxfile host="Electron">
+  <diagram name="Overlay-EVPN" id="overlay-evpn-v2">
+    <mxGraphModel dx="2341" dy="1441" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="gw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;" value="&lt;b&gt;Gateway&lt;/b&gt;&lt;br&gt;AS 64999 (overlay)&lt;br&gt;VTEP: 10.10.10.100&lt;br&gt;VRF: tenant-a (L3VNI 5001), tenant-b (L3VNI 5002)" vertex="1">
+          <mxGeometry height="100" width="260" x="770" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;" value="&lt;b&gt;Spine-1&lt;/b&gt;&lt;br&gt;AS 65001 (underlay)&lt;br&gt;&lt;i&gt;Route Reflector&lt;/i&gt;&lt;br&gt;VTEP: 10.10.255.1" vertex="1">
+          <mxGeometry height="90" width="220" x="300" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;align=center;" value="&lt;b&gt;Spine-2&lt;/b&gt;&lt;br&gt;AS 65001 (underlay)&lt;br&gt;&lt;i&gt;Route Reflector&lt;/i&gt;&lt;br&gt;VTEP: 10.10.255.2" vertex="1">
+          <mxGeometry height="90" width="220" x="1280" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;" value="&lt;b&gt;Leaf-1&lt;/b&gt;&lt;br&gt;AS 64999 (overlay)&lt;br&gt;VTEP: 10.10.10.1&lt;br&gt;L2VNI: 10010,10020,20010,20020&lt;br&gt;L3VNI: 5001,5002" vertex="1">
+          <mxGeometry height="100" width="240" x="120" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;" value="&lt;b&gt;Leaf-2&lt;/b&gt;&lt;br&gt;AS 64999 (overlay)&lt;br&gt;VTEP: 10.10.10.2&lt;br&gt;L2VNI: 10010,10020,20010,20020&lt;br&gt;L3VNI: 5001,5002" vertex="1">
+          <mxGeometry height="100" width="240" x="440" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;" value="&lt;b&gt;Leaf-3&lt;/b&gt;&lt;br&gt;AS 64999 (overlay)&lt;br&gt;VTEP: 10.10.10.3&lt;br&gt;L2VNI: 10010,10020,20010,20020&lt;br&gt;L3VNI: 5001,5002" vertex="1">
+          <mxGeometry height="100" width="240" x="1120" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center;" value="&lt;b&gt;Leaf-4&lt;/b&gt;&lt;br&gt;AS 64999 (overlay)&lt;br&gt;VTEP: 10.10.10.4&lt;br&gt;L2VNI: 10010,10020,20010,20020&lt;br&gt;L3VNI: 5001,5002" vertex="1">
+          <mxGeometry height="100" width="240" x="1440" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="u_gw_s1" edge="1" parent="1" source="gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_gw_s2" edge="1" parent="1" source="gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_s1_l1" edge="1" parent="1" source="s1" style="rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_s1_l2" edge="1" parent="1" source="s1" style="rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_s1_l3" edge="1" parent="1" source="s1" style="rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_s1_l4" edge="1" parent="1" source="s1" style="rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="l4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_s2_l1" edge="1" parent="1" source="s2" style="rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_s2_l2" edge="1" parent="1" source="s2" style="rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_s2_l3" edge="1" parent="1" source="s2" style="rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u_s2_l4" edge="1" parent="1" source="s2" style="rounded=0;html=1;endArrow=none;strokeWidth=1;strokeColor=#b3b3b3;dashed=1;" target="l4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_gw_s1" edge="1" parent="1" source="gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;fontColor=#1f78b4;fontSize=10;labelBackgroundColor=#ffffff;" target="s1" value="iBGP EVPN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_gw_s2" edge="1" parent="1" source="gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;fontColor=#1f78b4;fontSize=10;labelBackgroundColor=#ffffff;" target="s2" value="iBGP EVPN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_s1_l1" edge="1" parent="1" source="s1" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_s1_l2" edge="1" parent="1" source="s1" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_s1_l3" edge="1" parent="1" source="s1" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;" target="l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_s1_l4" edge="1" parent="1" source="s1" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;" target="l4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_s2_l1" edge="1" parent="1" source="s2" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_s2_l2" edge="1" parent="1" source="s2" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_s2_l3" edge="1" parent="1" source="s2" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;" target="l3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o_s2_l4" edge="1" parent="1" source="s2" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#1f78b4;" target="l4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v_l1_l4" edge="1" parent="1" source="l1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;dashed=1;strokeColor=#8e44ad;fontColor=#8e44ad;fontSize=10;labelBackgroundColor=#ffffff;" target="l4" value="VXLAN (VNI 10010/10020/20010/20020)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="370" />
+              <mxPoint x="1560" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="v_l2_l3" edge="1" parent="1" source="l2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeWidth=2;dashed=1;strokeColor=#8e44ad;fontColor=#8e44ad;fontSize=10;labelBackgroundColor=#ffffff;" target="l3" value="VXLAN (VNI 10010/10020/20010/20020)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="390" />
+              <mxPoint x="1240" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_l1_l2" edge="1" parent="1" source="l1" style="rounded=0;html=1;endArrow=none;strokeWidth=3;dashed=1;strokeColor=#b85450;fontColor=#b85450;fontSize=10;labelBackgroundColor=#ffffff;" target="l2" value="MLAG peer-link (eth3)&#xa;Actor MAC 02:00:00:00:12:01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m_l3_l4" edge="1" parent="1" source="l3" style="rounded=0;html=1;endArrow=none;strokeWidth=3;dashed=1;strokeColor=#b85450;fontColor=#b85450;fontSize=10;labelBackgroundColor=#ffffff;" target="l4" value="MLAG peer-link (eth3)&#xa;Actor MAC 02:00:00:00:34:01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_mh01" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=center;" value="&lt;b&gt;srv-mh-01 (Tenant A)&lt;/b&gt;&lt;br&gt;EVPN MH All-Active&lt;br&gt;bond0: ESI 1001&lt;br&gt;ES sys-mac 02:00:00:00:10:01&lt;br&gt;VLAN 10: 172.16.10.11/24&lt;br&gt;VLAN 20: 172.16.20.11/24" vertex="1">
+          <mxGeometry height="110" width="220" x="280" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_mlag01" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;" value="&lt;b&gt;srv-mlag-01 (Tenant A)&lt;/b&gt;&lt;br&gt;MLAG (bond-mlag-a)&lt;br&gt;VLAN 10: 172.16.10.12/24" vertex="1">
+          <mxGeometry height="80" width="200" x="570" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_mlag02" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;" value="&lt;b&gt;srv-mlag-02 (Tenant B)&lt;/b&gt;&lt;br&gt;MLAG (bond-mlag-b)&lt;br&gt;VLAN 20: 172.16.20.12/24" vertex="1">
+          <mxGeometry height="80" width="200" x="10" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_mlag03" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;" value="&lt;b&gt;srv-mlag-03 (Tenant A)&lt;/b&gt;&lt;br&gt;MLAG (bond-mlag-a)&lt;br&gt;VLAN 10: 172.16.10.13/24" vertex="1">
+          <mxGeometry height="80" width="200" x="1030" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="srv_mlag04" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center;" value="&lt;b&gt;srv-mlag-04 (Tenant B)&lt;/b&gt;&lt;br&gt;MLAG (bond-mlag-b)&lt;br&gt;VLAN 20: 172.16.20.13/24" vertex="1">
+          <mxGeometry height="80" width="200" x="1600" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mh01_l1" edge="1" parent="1" source="l1" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#9673a6;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mh01" value="eth4 (ESI 1001)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mh01_l2" edge="1" parent="1" source="l2" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#9673a6;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mh01" value="eth4 (ESI 1001)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mh02_l3" edge="1" parent="1" source="l3" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#9673a6;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mh02" value="eth4 (ESI 1002)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mh02_l4" edge="1" parent="1" source="l4" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#9673a6;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mh02" value="eth4 (ESI 1002)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mlag01_l1" edge="1" parent="1" source="l1" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mlag01" value="eth5">
+          <mxGeometry relative="1" x="-0.8734" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_mlag01_l2" edge="1" parent="1" source="l2" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mlag01" value="eth5">
+          <mxGeometry relative="1" x="-0.9282" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_mlag02_l1" edge="1" parent="1" source="l1" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mlag02" value="eth6">
+          <mxGeometry relative="1" x="-0.9229" y="-5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_mlag02_l2" edge="1" parent="1" source="l2" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mlag02" value="eth6">
+          <mxGeometry relative="1" x="-0.8827" y="-8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_mlag03_l3" edge="1" parent="1" source="l3" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mlag03" value="eth5">
+          <mxGeometry relative="1" x="-0.8424" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_mlag03_l4" edge="1" parent="1" source="l4" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mlag03" value="eth5">
+          <mxGeometry relative="1" x="-0.9242" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_mlag04_l3" edge="1" parent="1" source="l3" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;" target="srv_mlag04" value="eth6">
+          <mxGeometry relative="1" x="-0.9169" y="3" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c_mlag04_l4" edge="1" parent="1" source="l4" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#82b366;fontSize=10;labelBackgroundColor=#ffffff;exitX=0.667;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" target="srv_mlag04" value="eth6">
+          <mxGeometry relative="1" x="-0.9393" y="-3" as="geometry">
+            <mxPoint y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KrxnkaBWlmbN_PyH5a81-1" edge="1" parent="1" source="l4" style="rounded=0;html=1;endArrow=none;strokeWidth=2;strokeColor=#9673a6;fontSize=10;labelBackgroundColor=#ffffff;fillColor=#e1d5e7;" target="srv_mh02" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1533" y="520" as="sourcePoint" />
+            <mxPoint x="1242" y="1060" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="srv_mh02" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;align=center;" value="&lt;b&gt;srv-mh-02 (Tenant B)&lt;/b&gt;&lt;br&gt;EVPN MH All-Active&lt;br&gt;bond0: ESI 1002&lt;br&gt;ES sys-mac 02:00:00:00:10:02&lt;br&gt;VLAN 10: 172.16.10.22/24&lt;br&gt;VLAN 20: 172.16.20.22/24" vertex="1">
+          <mxGeometry height="110" width="220" x="1310" y="710" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
