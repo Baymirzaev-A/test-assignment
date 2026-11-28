@@ -39,6 +39,12 @@ for vlan in 10 20; do
     ip link set "${BOND}.${vlan}" mtu 8950 up
 done
 
+ip addr replace 172.16.10.22/24 dev bond0.10
+ip addr replace 172.16.20.22/24 dev bond0.20
+
+# Default gateway for Tenant B
+ip route replace default via 172.16.10.1 dev bond0.10
+
 echo "=== $(hostname): LACP bond configured ==="
 
 ip -d link show "$BOND"

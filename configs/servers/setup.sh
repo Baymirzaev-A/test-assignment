@@ -46,6 +46,30 @@ for vlan in 10 20; do
     ip link set "bond0.$vlan" up
 done
 
+# Assign IP address according to the server role
+case "$(hostname)" in
+    *srv-mlag-01*)
+        # Tenant A, VLAN 10
+        ip addr replace 172.16.10.12/24 dev bond0.10
+        ;;
+    *srv-mlag-02*)
+        # Tenant B, VLAN 20
+        ip addr replace 172.16.20.12/24 dev bond0.20
+        ;;
+    *srv-mlag-03*)
+        # Tenant A, VLAN 10
+        ip addr replace 172.16.10.13/24 dev bond0.10
+        ;;
+    *srv-mlag-04*)
+        # Tenant B, VLAN 20
+        ip addr replace 172.16.20.13/24 dev bond0.20
+        ;;
+    *)
+        echo "ERROR: Unknown server hostname: $(hostname)"
+        exit 1
+        ;;
+esac
+
 echo "Server LACP bond and VLANs configured:"
 ip -d link show bond0
 ip -d link show bond0.10

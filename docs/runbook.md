@@ -196,6 +196,11 @@ docker exec clab-dc-fabric-leaf-1 ip -br link
     vtysh -c "show ip route vrf tenant-b"
 ```
 
+Проверяем есть ли маршруты type5 и применились ли RD и RT
+```bash
+docker exec clab-dc-fabric-leaf-1 vtysh -c "show bgp l2vpn evpn route type 5"
+```
+
 ## Остановка и удаление лабы.
 
 ```bash
