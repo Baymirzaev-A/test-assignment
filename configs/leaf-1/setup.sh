@@ -22,7 +22,7 @@ setup_iface() {
     local iface="$1"
     local addr="$2"
 
-    ip link set "$iface" mtu 9000 up
+    ip link set "$iface" mtu 9100 up
     ip addr replace "$addr" dev "$iface"
 }
 
@@ -49,8 +49,8 @@ done
 ip link add br-a type bridge vlan_filtering 1 vlan_default_pvid 0
 ip link add br-b type bridge vlan_filtering 1 vlan_default_pvid 0
 
-ip link set br-a mtu 8950 up
-ip link set br-b mtu 8950 up
+ip link set br-a mtu 9000 up
+ip link set br-b mtu 9000 up
 
 # Tenant A: VLAN 10 -> VNI 10010, VLAN 20 -> VNI 10020.
 # Tenant B: VLAN 10 -> VNI 20010, VLAN 20 -> VNI 20020.
@@ -67,7 +67,7 @@ create_vxlan() {
         external \
         vnifilter
 
-    ip link set "$vxlan" mtu 8950
+    ip link set "$vxlan" mtu 9000
     ip link set "$vxlan" master "$bridge"
     ip link set "$vxlan" type bridge_slave learning off
     bridge link set dev "$vxlan" vlan_tunnel on

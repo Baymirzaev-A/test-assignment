@@ -8,17 +8,6 @@
   
 ### <span style="color:red">Требуется спроектировать и развернуть воспроизводимую топологию, которая удовлетворяет требованиям заказчика.</span>
 
-## Статус работы
-
-| Этап | Компонент | Состояние |
-|------|-----------|-----------|
-| 1 | Underlay (eBGP, ECMP, loopback'и) | в работе |
-| 2 | Overlay (EVPN/VXLAN, Type-2/3/5) | TBD |
-| 3 | Multi-tenancy (VRF, пересекающиеся подсети) | TBD |
-| 4 | EVPN Multihoming / MLAG | TBD |
-| 5 | Anycast Gateway, DSCP/CoS, MTU 9000+ | TBD |
-| 6 | OOB-VRF, Border/Gateway | TBD |
-
 ## Схема инфры (HLD)
 ```mermaid
 graph TD

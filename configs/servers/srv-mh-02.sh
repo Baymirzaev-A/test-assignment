@@ -36,7 +36,7 @@ for vlan in 10 20; do
             name "${BOND}.${vlan}" type vlan id "$vlan"
     fi
 
-    ip link set "${BOND}.${vlan}" mtu 8950 up
+    ip link set "${BOND}.${vlan}" mtu 9000 up
 done
 
 ip addr replace 172.16.10.22/24 dev bond0.10

@@ -15,14 +15,14 @@ setup_iface() {
     local iface=$1
     local ip=$2
     if ip link show "$iface" >/dev/null 2>&1; then
-        ip link set "$iface" up mtu 9000
+        ip link set "$iface" up mtu 9100
         ip addr add "$ip" dev "$iface" 2>/dev/null || true
     else
         echo "Interface $iface not found, skipping"
     fi
 }
 
-# Линки и /31-адреса (MTU 9000)
+# Линки и /31-адреса (MTU 9100)
 setup_iface eth1 192.168.255.1/31
 setup_iface eth2 192.168.1.0/31
 setup_iface eth3 192.168.1.2/31

@@ -17,7 +17,7 @@ setup_iface() {
     local addr="$2"
 
     if ip link show "$iface" >/dev/null 2>&1; then
-        ip link set "$iface" mtu 9000 up
+        ip link set "$iface" mtu 9100 up
         ip addr replace "$addr" dev "$iface"
     else
         echo "WARNING: $iface not found"

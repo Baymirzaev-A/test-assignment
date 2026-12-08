@@ -42,7 +42,7 @@ for vlan in 10 20; do
         ip link add link bond0 name "bond0.$vlan" type vlan id "$vlan"
     fi
 
-    ip link set "bond0.$vlan" mtu 8950
+    ip link set "bond0.$vlan" mtu 9000
     ip link set "bond0.$vlan" up
 done
 
